@@ -4,12 +4,13 @@ function Award() {
     return (  
         <div className='container'>
             <div className='row'>
-                <div className='col-6 mt-5'>
+                <div className='col-md-6 mt-5'>
                 <img src={brokerImg} alt="largestBroker" 
+                className="img-fluid"
                  style={{width:"90%"}}
                  />
                 </div>
-                <div className='col-6 mt-5 '>
+                <div className='col-md-6 mt-5 '>
                     <h2>Largest stack broker in india</h2>
                     <p>2+ million Zerodha clients contribute to over 15% of all retail order volumes in India daily by trading and investing in:</p>
                     

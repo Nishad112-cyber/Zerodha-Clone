@@ -97,3 +97,23 @@ button:focus-visible {
   width: 100%;
   font-size: 20px;
 }
+
+.legal-text-container {
+  max-width: 100%;          
+  overflow-x: hidden;       
+  padding: 0 1rem;           
+}
+
+.legal-text p {
+  font-size: 0.8rem;         
+  line-height: 1.5;          
+  margin-bottom: 0.75rem;    
+  word-wrap: break-word;     
+}
+
+@media (max-width: 768px) {
+  .legal-text p {
+    font-size: 0.7rem;       
+    line-height: 1.4;        
+  }
+}

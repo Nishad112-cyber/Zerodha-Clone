@@ -6,11 +6,13 @@ function Education() {
     return (
       <div className='container mt-5'>
     <div className='row'>
-        <div className='col-4'>
-          <img src={educationImg} alt="education" />
+        <div className='col-md-4'>
+          <img src={educationImg} 
+          className="img-fluid"
+          alt="education" />
         </div>
-        <div className='col-2'></div>
-        <div className='col-6'>
+        <div className='col-md-2'></div>
+        <div className='col-md-6'>
             
                     <h1 className='fs-4'>Free and open market education</h1>
                
@@ -21,7 +23,7 @@ function Education() {
                  <p> TradingQ&A, the most active trading and investment community in India for all your market related queries.</p> 
 
                  <Link className= 'mr-4' to=""> 
-          TradingQ&A<i class="fa-solid fa-right-long"></i></Link>
+          TradingQ&A<i className="fa-solid fa-right-long"></i></Link>
         </div>
 
     </div>

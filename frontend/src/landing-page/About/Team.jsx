@@ -10,11 +10,11 @@ function Team() {
         <div className="col-6  mt-5">
          <img src={kamathImg} alt="Kamath" className="circle-img" 
           style={{
-            width: "325px",
-    height: "325px",
-    borderRadius: "50%",
-    objectFit: "cover",
-     marginLeft: "50px",
+              width: "325px",
+              height: "325px",
+              borderRadius: "50%",
+              objectFit: "cover",
+              marginLeft: "50px",
             }} />
             <div className="ml-5" style={{marginLeft: "60px"}}>
             <h3>Nithin Kamath</h3>

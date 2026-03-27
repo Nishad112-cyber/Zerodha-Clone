@@ -4,9 +4,9 @@ import ecosystemImg from '../../images/ecosystem.png';
 
 function Statats() {
     return (
-      <div className='container p-5'>
-         <div className='row mt-5 p-5'>
-          <div className='col-6 p-5'>
+      <div className='container py-5'>
+         <div className='row align-items-center'>
+          <div className='col-12 col-md-6 mb-4 mb-md-0'>
             <h3>Trust with confidence</h3>
             <h5>Customer-first always</h5>
            
@@ -22,11 +22,12 @@ function Statats() {
                 <p>With initiatives like Nudge and Kill Switch, we don't just facilitate transactions, but actively help you do better with your money.</p>
             
           </div>
-          <div className='col-6 p-5'>
-           <img src={ecosystemImg} style={{width:"95%"}} alt="ecosystem" />
-            <div  className='link p-5 '>
-                <a href="">Explore our products <i class="fa-solid fa-right-long"></i></a>
-                <Link  className= 'mr-4' to="">Try Kite demo <i class="fa-solid fa-right-long"></i></Link>
+          <div className='col-12 col-md-6 text-center'>
+           <img src={ecosystemImg} style={{width:"95%"}}  className='img-fluid mb-4' alt="ecosystem" />
+            < div className=' d-flex flex-column flex-sm-row justify-content-center gap-3'>
+               <a href="#" className='btn btn-outline-primary'>Explore our products <i className="fa-solid fa-right-long"></i></a>
+                 <Link to="#" className='btn btn-primary'>Try Kite demo <i className="fa-solid fa-right-long"></i></Link>
+      
             </div>
           </div>
          </div>
