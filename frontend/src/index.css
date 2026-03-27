@@ -117,3 +117,9 @@ button:focus-visible {
     line-height: 1.4;        
   }
 }
+
+
+    .brokerage-list li{
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+   }

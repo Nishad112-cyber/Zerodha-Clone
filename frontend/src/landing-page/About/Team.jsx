@@ -6,22 +6,23 @@ function Team() {
       <div className="row p-5 mt-5 ">
         <h1 className=" text-center ">People</h1>
       </div>
-      <div className="row p-5">
-        <div className="col-6  mt-5">
+      <div className="row p-5 align-items-center">
+        <div className="col-lg-6 col-md-12 mt-5 text-center">
          <img src={kamathImg} alt="Kamath" className="circle-img" 
           style={{
               width: "325px",
               height: "325px",
-              borderRadius: "50%",
+              maxWidth: "100%",
+               borderRadius: "50%",
               objectFit: "cover",
-              marginLeft: "50px",
+              
             }} />
-            <div className="ml-5" style={{marginLeft: "60px"}}>
+            <div className="mt-3 text-center">
             <h3>Nithin Kamath</h3>
             <p>Founder, CEO</p>
             </div>
         </div>
-        <div className="col-6 p-5 mt-5 fs-5">
+        <div className="col-lg-6 col-md-12 p-lg-5 mt-5 fs-5">
           Nithin bootstrapped and founded Zerodha in 2010 to overcome the
           hurdles he faced during his decade long stint as a trader. Today,
           Zerodha has changed the landscape of the Indian broking industry.<br></br><br></br>

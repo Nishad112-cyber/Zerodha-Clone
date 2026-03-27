@@ -8,27 +8,32 @@ function Hero() {
        </div>
 
        <div className="row  " >
-        <div className="col-6  " >
+        <div className="col-md-6 col-12" >
           <h4 className='fs-4'>Search for an answer or browse help topics to create a ticket</h4>
           <input
+          className='form-control mt-3 mb-3'
           placeholder='Eg. how do I activate F&O '
           />
-           <br></br>
+          <br />
           <a href=''>Track account opening</a>
-          <br></br>
+          
+          <br />
           <a href=''>Track segment activation</a>
-          <br></br>
+         
+         <br />
           <a href=''>Intraday margins</a>
-          <br></br>
+          
+          <br />
           <a href=''>Kite user manual</a>
-          <br></br>
+          
+          <br />
         </div>
-        <div className="col-6 " >
+        <div className="col-md-6 col-12 " >
           <h4  className='fs-4'>Featured</h4>
            <a href=''>Surveillance measure on scrips - March 2026</a>
-           <br></br>
+           <br />
           <a href=''>Latest Intraday leverages and Square-off timings</a>
-          <br></br>
+         <br />
         </div>
        </div>
         </section>    
