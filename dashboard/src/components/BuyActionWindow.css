@@ -1,20 +1,29 @@
 .container {
     --radius: 4px;
-    width: 40%;
-    height: 63%;
+    width: 420px;
+    max-width: 90%;
+    height: auto;
     background: rgb(245, 245, 245);
     position: absolute;
     bottom: 0;
-    left: 35%;
+    left: 50%;
+    transform: translateX(-50%);
     cursor: move;
     box-sizing: border-box;
     z-index: 100;
     border-radius: var(--radius);
     border: 1px solid rgb(238, 238, 238);
   }
+
+  @media (max-width: 768px){
+  .container{
+    width: 95%;
+  }
+}
   
   .dragging {
-    opacity: 0;
+    opacity: 0.4;
+     transform: scale(0.95);
   }
   
   .container .header {
@@ -34,7 +43,7 @@
   }
   
   .header h3 span {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
   }
   
   .market-options {
@@ -89,7 +98,8 @@
   }
   
   .order-validity {
-    width: 70%;
+    width: 100%;
+    max-width: 300px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -103,15 +113,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 16px;
-    margin-bottom: 16px;
+     margin:16px 0;
+     gap:10px;
+    flex-wrap:wrap;
   }
   
   .inputs fieldset {
     max-width: 120px;
+     border: 0.7px solid #ddd;
+      margin-right: 8px;
     box-sizing: border-box;
-    border: 0.7px solid #ddd;
-    margin-right: 8px;
+   
+   
   }
   
   .inputs fieldset legend {
@@ -125,9 +138,9 @@
   }
   
   .inputs fieldset input {
+     width:100%;
     border: none;
     margin-right: 8px;
-    max-width: 130px;
     min-height: 35px;
     padding: 0 12px;
     box-sizing: border-box;
@@ -140,6 +153,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+      gap:10px;
   }
   
   .options span {
@@ -147,6 +161,10 @@
     font-size: 0.8rem;
     cursor: pointer;
   }
+
+  .options span:hover{
+  text-decoration: underline;
+}
   
   .buttons {
     width: 100%;

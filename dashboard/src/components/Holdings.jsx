@@ -14,6 +14,22 @@ const Holdings = () => {
     });
   }, []);
 
+  const totalInvestment = allHoldings.reduce(
+  (total, stock) => total + stock.avg * stock.qty,
+  0
+);
+
+const currentValue = allHoldings.reduce(
+  (total, stock) => total + stock.price * stock.qty,
+  0
+);
+
+const totalProfit = currentValue - totalInvestment;
+
+const profitPercentage = totalInvestment
+  ? (totalProfit / totalInvestment) * 100
+  : 0;
+
   // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
   const labels = allHoldings.map((subArray) => subArray["name"]);
 
@@ -88,18 +104,18 @@ const Holdings = () => {
       <div className="row">
         <div className="col">
           <h5>
-            29,875.<span>55</span>{" "}
+            {totalInvestment.toFixed(2)}
           </h5>
           <p>Total investment</p>
         </div>
         <div className="col">
           <h5>
-            31,428.<span>95</span>{" "}
+            {currentValue.toFixed(2)}
           </h5>
           <p>Current value</p>
         </div>
         <div className="col">
-          <h5>1,553.40 (+5.20%)</h5>
+          <h5>{totalProfit.toFixed(2)} ({profitPercentage.toFixed(2)}%)</h5>
           <p>P&L</p>
         </div>
       </div>
