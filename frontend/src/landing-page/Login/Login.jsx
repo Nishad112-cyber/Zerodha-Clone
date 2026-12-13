@@ -29,7 +29,7 @@ function Login() {
             );
 
             
-            window.location.href = "https://zerodha-clone-3-si1w.onrender.com";
+            window.location.href = "https://zerodha-clone-6-0ivl.onrender.com";
 
         } catch (err) {
             alert(err.response?.data?.message || "Login failed");
