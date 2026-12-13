@@ -7,9 +7,11 @@ const Orders = () => {
   const [allOrders, setAllOrders] = useState([]);
 
 useEffect(() => {
-  axios.get("http://localhost:3000/allOrders").then((res) => {
-    setAllOrders(res.data);
-  });
+    axios.get("http://localhost:3000/allOrders", {
+        withCredentials: true
+    }).then((res) => {
+        setAllOrders(res.data);
+    });
 }, []);
 
   return (

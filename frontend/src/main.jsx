@@ -11,6 +11,7 @@ import SupportPage from './landing-page/Support/SupportPage';
 import NotFound from './landing-page/NotFound';
 import Navbar from './landing-page/Navbar';
 import Footer from './landing-page/Footer';
+import Login from './landing-page/Login/Login';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
@@ -25,6 +26,7 @@ root.render(
       <Route path="/pricing" element={<PricingPage/>}/>
       <Route path="/support" element={<SupportPage/>}/>
       <Route path="*" element={<NotFound/>}/>
+      <Route path="/login" element={<Login/>}/>
     </Routes>
     <Footer/>
   </BrowserRouter>

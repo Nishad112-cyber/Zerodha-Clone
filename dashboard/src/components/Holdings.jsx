@@ -8,11 +8,12 @@ const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:3000/allHoldings").then((res) => {
-      // console.log(res.data);
-      setAllHoldings(res.data);
+    axios.get("http://localhost:3000/allHoldings", {
+        withCredentials: true
+    }).then((res) => {
+        setAllHoldings(res.data);
     });
-  }, []);
+}, []);
 
   const totalInvestment = allHoldings.reduce(
   (total, stock) => total + stock.avg * stock.qty,

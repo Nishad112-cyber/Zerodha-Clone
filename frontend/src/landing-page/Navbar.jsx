@@ -29,7 +29,12 @@ function Navbar() {
                 Signup
                 </Link>
               </li>
-
+                      <li className="nav-item">
+                                 <Link className="nav-link active" to="/login">
+                                     Login
+                                 </Link>
+                        </li>
+                        
               <li class="nav-item">
                 <Link class="nav-link active" aria-current="page" to="/about">
                 About

@@ -5,6 +5,13 @@ const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const cors= require("cors");
 
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const { UserModel } = require("./models/UserModel");
+
+const authMiddleware = require("./middleware/authMiddleware");
+const cookieParser = require("cookie-parser");
+
 const { HoldingSchema } = require("./schemas/holdingSchema");
 const { HoldingModel } = require("./models/HoldingModel");
 
@@ -21,8 +28,17 @@ const URL = process.env.MONG_URL;
 
 const app = express();
 
-app.use(cors());
+  app.use(cors({
+      origin: [
+          "http://localhost:5173",
+          "http://localhost:5174"
+       ],
+       credentials: true
+  }));
+
 app.use(bodyParser.json());
+app.use(cookieParser());
+
 app.get("/addHoldings", async(req,res) =>{
     let tepmHoldings= [
   {
@@ -136,19 +152,8 @@ app.get("/addHoldings", async(req,res) =>{
   },
 ];
 
-tepmHoldings.forEach((item) =>{
-    let newHolding= new HoldingModel({
-        
-       name: item.name,
-       qty: item.qty,
-       avg: item.avg,
-       price: item.price,
-       net: item.net,
-       day: item.day,   
-    })
-     newHolding.save();
-});
-res.send("done")
+await HoldingModel.insertMany(tepmHoldings);
+res.send("Holdings added successfully");
 
 
 });
@@ -178,20 +183,8 @@ app.get("/addPositions", async(req,res) =>{
 ];
   
 
-tepmPositions.forEach((item) =>{
-    let newPosition= new PositionModel({
-        product:item.product,
-       name: item.name,
-       qty: item.qty,
-       avg: item.avg,
-       price: item.price,
-       net: item.net,
-       day: item.day, 
-       isLoss:item.isLoss  
-    })
-     newPosition.save();
-});
-res.send("done")
+await PositionModel.insertMany(tepmPositions);
+res.send("Positions added successfully");
 
 
 });
@@ -255,38 +248,303 @@ app.get("/addOrders", async(req,res) =>{
 ];
 
 
-tepmOrders.forEach((item) =>{
-    let newOrder= new OrderModel({
-        
-       name: item.name, 
-       price: item.price,
-       percent:item.percent,
-       isDown:item.isDown  
-    })
-     newOrder.save();
+await OrderModel.insertMany(tepmOrders);
+res.send("Orders added successfully");
 });
-res.send("done")
+
+
+app.post("/newOrder",authMiddleware, async (req, res) => {
+    try {
+        const qty = Number(req.body.qty);
+        const price = Number(req.body.price);
+
+        if (!Number.isFinite(qty) || qty <= 0 ||
+            !Number.isFinite(price) || price < 0) {
+            return res.status(400).json({
+                message: "Invalid quantity or price"
+            });
+        }
+
+        let existingStock = await HoldingModel.findOne({
+            name: req.body.name,
+            userId: req.userId
+        });
+
+        // SELL quantity validation
+        if (req.body.mode === "SELL") {
+            if (!existingStock || existingStock.qty < qty) {
+                return res.status(400).json({
+                    message: "Insufficient stock quantity"
+                });
+            }
+
+            existingStock.qty -= qty;
+            existingStock.price = price;
+
+            if (existingStock.qty === 0) {
+                await HoldingModel.deleteOne({
+                    name: req.body.name,
+                    userId: req.userId
+                    
+                });
+            } else {
+                await existingStock.save();
+            }
+        }
+
+        // BUY logic
+        else if (req.body.mode === "BUY") {
+            if (existingStock) {
+                let totalQty = existingStock.qty + qty;
+
+                existingStock.avg =
+                    ((existingStock.avg * existingStock.qty) +
+                    (price * qty)) / totalQty;
+
+                existingStock.qty = totalQty;
+                existingStock.price = price;
+
+                await existingStock.save();
+
+            } else {
+                let newHolding = new HoldingModel({
+                    name: req.body.name,
+                    qty: qty,
+                    avg: price,
+                    price: price,
+                    net: "0%",
+                    day: "0%",
+                    isLoss: false,
+                    userId: req.userId
+                });
+
+                await newHolding.save();
+            }
+        } else {
+            return res.status(400).json({
+                message: "Invalid order mode"
+            });
+        }
+           
+
+// Update Positions after BUY
+if (req.body.mode === "BUY") {
+    let existingPosition = await PositionModel.findOne({
+        name: req.body.name,
+         userId: req.userId
+    });
+
+    if (existingPosition) {
+        let totalQty = existingPosition.qty + qty;
+
+        existingPosition.avg =
+            ((existingPosition.avg * existingPosition.qty) +
+            (price * qty)) / totalQty;
+
+        existingPosition.qty = totalQty;
+        existingPosition.price = price;
+
+        await existingPosition.save();
+
+    } else {
+        let newPosition = new PositionModel({
+            product: "CNC",
+            name: req.body.name,
+            qty: qty,
+            avg: price,
+            price: price,
+            net: "0%",
+            day: "0%",
+            isLoss: false,
+            userId: req.userId
+        });
+
+        await newPosition.save();
+    }
+}
+
+        // Save order after successful holding update
+        let newOrder = new OrderModel({
+            name: req.body.name,
+            qty: qty,
+            price: price,
+            mode: req.body.mode,
+            userId: req.userId
+        });
+
+        await newOrder.save();
+
+        res.status(201).json({
+            message: "New order saved successfully",
+            order: newOrder
+        });
+
+    } catch (err) {
+        res.status(500).json({
+            message: "Error saving order",
+            error: err.message
+        });
+    }
 });
+
+
+
 
 
 mongoose.connect(URL)
+
+
+
 .then(() => {
+
+      
+
     console.log("MongoDB Connected");
-})
-.catch((err) => {
-    console.log(err);
+
+
+app.post("/signup", async (req, res) => {
+    try {
+        const { username, email, password } = req.body;
+
+        const existingUser = await UserModel.findOne({
+            $or: [{ username }, { email }]
+        });
+
+        if (existingUser) {
+            return res.status(409).json({
+                message: "Username or email already registered"
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const newUser = new UserModel({
+            username,
+            email,
+            password: hashedPassword
+        });
+
+        await newUser.save();
+        
+
+        res.status(201).json({
+            message: "User registered successfully"
+        });
+
+    } catch (err) {
+        res.status(500).json({
+            message: "Signup failed",
+            error: err.message
+        });
+    }
 });
 
-app.get("/addHoldings", async(req,res) =>{
-    let allHoldings= await  HoldingModel.find({});
+app.post("/login", async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        const user = await UserModel.findOne({ email });
+
+        if (!user) {
+            return res.status(401).json({
+                message: "Invalid email or password"
+            });
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+
+        if (!isMatch) {
+            return res.status(401).json({
+                message: "Invalid email or password"
+            });
+        }
+
+        const token = jwt.sign(
+            { userId: user._id },
+            process.env.JWT_SECRET,
+            { expiresIn: "1d" }
+        );
+
+
+            res.cookie("token", token, {
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000
+    });
+
+        res.status(200).json({
+            message: "Login successful",
+            username: user.username
+        });
+
+    } catch (err) {
+        res.status(500).json({
+            message: "Login failed",
+            error: err.message
+        });
+    }
+});
+
+app.get("/profile", authMiddleware, async (req, res) => {
+    try {
+        const user = await UserModel.findById(req.userId).select("-password");
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.json(user);
+
+    } catch (err) {
+        res.status(500).json({
+            message: "Error fetching profile"
+        });
+    }
+});
+
+   app.post("/logout", (req, res) => {
+     res.clearCookie("token", {
+         httpOnly: true,
+         secure: false,
+         sameSite: "lax"
+     });
+
+     res.status(200).json({
+         message: "Logout successful"
+     });
+ });
+
+
+    app.listen(PORT, () => {
+        console.log("Server start ho gaya");
+    });
+})
+.catch((err) => {
+    console.log("MongoDB Connection Error:", err);
+});
+
+
+app.get("/allHoldings",authMiddleware, async(req,res) =>{
+    let allHoldings= await  HoldingModel.find({
+        userId: req.userId
+    });
     res.json(allHoldings);
 });
 
-app.get("/allPositions", async(req,res) =>{
-    let allPositions= await PositionModel.find({});
+app.get("/allPositions",authMiddleware, async(req,res) =>{
+    let allPositions= await PositionModel.find({
+        userId: req.userId
+    });
     res.json(allPositions);
 });
 
-app.listen(PORT, () => {
-    console.log("Server start ho gaya");
+app.get("/allOrders",authMiddleware, async (req, res) => {
+    let allOrders = await OrderModel.find({
+        userId: req.userId
+    });
+    res.json(allOrders);
 });
+

@@ -5,9 +5,11 @@ const Positions = () => {
   const [allPositions, setAllPositions] = useState([]);
 
 useEffect(() => {
-  axios.get("http://localhost:3000/allPositions").then((res) => {
-    setAllPositions(res.data);
-  });
+    axios.get("http://localhost:3000/allPositions", {
+        withCredentials: true
+    }).then((res) => {
+        setAllPositions(res.data);
+    });
 }, []);
 
   return (
