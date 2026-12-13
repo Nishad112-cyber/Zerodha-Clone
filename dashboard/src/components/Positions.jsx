@@ -5,7 +5,7 @@ const Positions = () => {
   const [allPositions, setAllPositions] = useState([]);
 
 useEffect(() => {
-    axios.get("http://localhost:3000/allPositions", {
+    axios.get("https://zerodha-clone-3-si1w.onrender.com/allPositions", {
         withCredentials: true
     }).then((res) => {
         setAllPositions(res.data);

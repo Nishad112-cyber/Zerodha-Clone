@@ -31,7 +31,11 @@ const app = express();
   app.use(cors({
       origin: [
           "http://localhost:5173",
-          "http://localhost:5174"
+          "http://localhost:5174",
+          "https://zerodha-clone-5-jddr.onrender.com",
+          "https://zerodha-clone-6-0ivl.onrender.com"
+          
+
        ],
        credentials: true
   }));
@@ -468,8 +472,8 @@ app.post("/login", async (req, res) => {
 
             res.cookie("token", token, {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            secure: true,
+            sameSite: "none",
             maxAge: 24 * 60 * 60 * 1000
     });
 

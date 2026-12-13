@@ -7,7 +7,7 @@ const ProtectedRoute = ({ children }) => {
     const [isAuthenticated, setIsAuthenticated] = useState(null);
 
     useEffect(() => {
-        axios.get("http://localhost:3000/profile", {
+        axios.get("https://zerodha-clone-3-si1w.onrender.com/profile", {
             withCredentials: true
         })
         .then(() => {
@@ -23,7 +23,7 @@ const ProtectedRoute = ({ children }) => {
     }
 
     if (!isAuthenticated) {
-       window.location.href = "http://localhost:5173/login";
+       window.location.href = "https://zerodha-clone-5-jddr.onrender.com/login";
         return null;
     }
 

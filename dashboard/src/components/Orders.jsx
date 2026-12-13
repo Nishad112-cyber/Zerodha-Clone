@@ -7,7 +7,7 @@ const Orders = () => {
   const [allOrders, setAllOrders] = useState([]);
 
 useEffect(() => {
-    axios.get("http://localhost:3000/allOrders", {
+    axios.get("https://zerodha-clone-3-si1w.onrender.com/allOrders", {
         withCredentials: true
     }).then((res) => {
         setAllOrders(res.data);

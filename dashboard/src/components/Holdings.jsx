@@ -8,7 +8,7 @@ const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:3000/allHoldings", {
+    axios.get("https://zerodha-clone-3-si1w.onrender.com/allHoldings",  {
         withCredentials: true
     }).then((res) => {
         setAllHoldings(res.data);
