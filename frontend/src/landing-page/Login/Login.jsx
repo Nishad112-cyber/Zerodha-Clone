@@ -33,7 +33,7 @@ function Login() {
 
         }  catch (err) {
     console.log("Login Error:", err);
-    console.log("Response:", err.response?.data);
+    console.log("Response:", JSON.stringify(err.response?.data, null, 2));
     console.log("Status:", err.response?.status);
 
     alert(
