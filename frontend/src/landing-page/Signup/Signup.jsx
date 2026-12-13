@@ -24,9 +24,9 @@ function Signup() {
 
         try {
             const response = await axios.post(
-                "http://localhost:3000/signup",
-                formData
-            );
+             "https://zerodha-clone-3-si1w.onrender.com/signup",
+              formData
+);
 
             alert(response.data.message);
             navigate("/login");
