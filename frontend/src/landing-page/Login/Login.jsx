@@ -31,9 +31,18 @@ function Login() {
             
             window.location.href = "https://zerodha-clone-6-0ivl.onrender.com";
 
-        } catch (err) {
-            alert(err.response?.data?.message || "Login failed");
-        }
+        }  catch (err) {
+    console.log("Login Error:", err);
+    console.log("Response:", err.response?.data);
+    console.log("Status:", err.response?.status);
+
+    alert(
+        err.response?.data?.message ||
+        err.message ||
+        "Login failed"
+    );
+}
+        
     };
 
     return (
