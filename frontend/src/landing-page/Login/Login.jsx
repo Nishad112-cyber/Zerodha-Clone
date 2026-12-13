@@ -1,10 +1,10 @@
 
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+
 
 function Login() {
-    const navigate = useNavigate();
+    
 
     const [formData, setFormData] = useState({
         email: "",
@@ -23,13 +23,13 @@ function Login() {
 
         try {
              await axios.post(
-                "http://localhost:3000/login",
+                "https://zerodha-clone-3-si1w.onrender.com/login",
                 formData,
                 { withCredentials: true }
             );
 
             
-            window.location.href = "http://localhost:5173";
+            window.location.href = "https://zerodha-clone-3-si1w.onrender.com";
 
         } catch (err) {
             alert(err.response?.data?.message || "Login failed");
